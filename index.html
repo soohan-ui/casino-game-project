@@ -122,11 +122,100 @@ int blackjack(int coin){
 //바카라
 int baccarat(int coin){}
 //주사위
-int diceGame(int coin){}
+int diceGame(int coin){
+    int playerDice1, playerDice2, playerSum;
+    int dealerDice1, dealerDice2, dealerSum;
+    int bet;
+
+    printf("\n===== 주사위 게임 =====\n");
+    printf("현재 보유 코인: %d\n", coin);
+    printf("베팅할 코인을 입력하세요: ");
+    scanf("%d", &bet);
+
+    if (bet <= 0 || bet > coin)
+    {
+        printf("베팅 금액이 올바르지 않습니다.\n");
+        return coin;
+    }
+
+    playerDice1 = rand() % 6 + 1;
+    playerDice2 = rand() % 6 + 1;
+    playerSum = playerDice1 + playerDice2;
+
+    dealerDice1 = rand() % 6 + 1;
+    dealerDice2 = rand() % 6 + 1;
+    dealerSum = dealerDice1 + dealerDice2;
+
+    printf("당신의 주사위: [%d] + [%d] = %d\n", playerDice1, playerDice2, playerSum);
+    printf("딜러의 주사위: [%d] + [%d] = %d\n", dealerDice1, dealerDice2, dealerSum);
+
+    if (playerSum > dealerSum)
+    {
+        printf("당신이 승리했습니다!\n");
+        coin += bet;
+        winCount++;
+    }
+    else if (playerSum < dealerSum)
+    {
+        printf("딜러가 승리했습니다!\n");
+        coin -= bet;
+        loseCount++;
+    }
+    else
+    {
+        printf("무승부입니다!\n");
+        drawCount++;
+    }
+
+    printf("현재 보유 코인: %d\n", coin);
+    return coin;
+}
 //룰렛
 int roulette(int coin){}
 //슬롯머신
-int slotMachine(int coin){}
+int slotMachine(int coin){
+    int s1, s2, s3;
+    int bet;
+
+    printf("\n===== 슬롯머신 (1~5) =====\n");
+    printf("3개 일치: 3배 지급 | 2개 일치: 무승부(코인 유지)\n");
+    printf("현재 보유 코인: %d\n", coin);
+    printf("베팅할 코인을 입력하세요: ");
+    scanf("%d", &bet);
+
+    if (bet <= 0 || bet > coin)
+    {
+        printf("베팅 금액이 올바르지 않습니다.\n");
+        return coin;
+    }
+
+    s1 = rand() % 5 + 1;
+    s2 = rand() % 5 + 1;
+    s3 = rand() % 5 + 1;
+
+    printf("\n결과: [ %d ]  [ %d ]  [ %d ]\n", s1, s2, s3);
+
+    if (s1 == s2 && s2 == s3)
+    {
+        printf("잭팟! 3개가 모두 일치해 %d 코인을 얻었습니다!\n", bet * 3);
+        coin += bet * 3;
+        winCount++;
+    }
+    else if (s1 == s2 || s2 == s3 || s1 == s3)
+    {
+        printf("2개가 일치했습니다! 무승부로 코인이 유지됩니다.\n");
+        drawCount++;
+    }
+    else
+    {
+        printf("일치하는 숫자가 없습니다. 패배했습니다!\n");
+        coin -= bet;
+        loseCount++;
+    }
+
+    printf("현재 보유 코인: %d\n", coin);
+    return coin;
+}
 //하이로우
 int highLow(int coin){
     // 변수 선언
