@@ -120,7 +120,102 @@ int blackjack(int coin){
     return coin;
 }
 //바카라
-int baccarat(int coin){}
+int baccarat(int coin)
+{
+    int playerCard1, playerCard2, playerScore;
+    int bankerCard1, bankerCard2, bankerScore;
+    int bet;
+    int choice;
+
+    printf("\n===== 바카라 게임 =====\n");
+    printf("현재 보유 코인: %d\n", coin);
+    printf("베팅할 코인을 입력하세요: ");
+    scanf("%d", &bet);
+
+    if (bet <= 0 || bet > coin)
+    {
+        printf("베팅 금액이 올바르지 않습니다.\n");
+        return coin;
+    }
+
+    printf("\n어디에 베팅하시겠습니까?\n");
+    printf("1. 플레이어 (승리 시 1배 획득)\n");
+    printf("2. 뱅커 (승리 시 1배 획득)\n");
+    printf("3. 타이/무승부 (적중 시 8배 획득)\n");
+    printf("선택: ");
+    scanf("%d", &choice);
+
+    if (choice < 1 || choice > 3)
+    {
+        printf("잘못된 선택입니다.\n");
+        return coin;
+    }
+
+    // 카드 2장씩 뽑기 (합의 일의 자리만 점수로 사용)
+    playerCard1 = drawCard();
+    playerCard2 = drawCard();
+    playerScore = (playerCard1 + playerCard2) % 10;
+
+    bankerCard1 = drawCard();
+    bankerCard2 = drawCard();
+    bankerScore = (bankerCard1 + bankerCard2) % 10;
+
+    printf("\n[카드 오픈]\n");
+    printf("플레이어: %d, %d -> 점수: %d\n", playerCard1, playerCard2, playerScore);
+    printf("뱅커    : %d, %d -> 점수: %d\n\n", bankerCard1, bankerCard2, bankerScore);
+
+    // 결과 판정
+    if (playerScore > bankerScore)
+    {
+        printf("결과: 플레이어 승!\n");
+        if (choice == 1)
+        {
+            printf("베팅 적중! %d 코인을 얻었습니다.\n", bet);
+            coin += bet;
+            winCount++;
+        }
+        else
+        {
+            printf("베팅 실패! %d 코인을 잃었습니다.\n", bet);
+            coin -= bet;
+            loseCount++;
+        }
+    }
+    else if (bankerScore > playerScore)
+    {
+        printf("결과: 뱅커 승!\n");
+        if (choice == 2)
+        {
+            printf("베팅 적중! %d 코인을 얻었습니다.\n", bet);
+            coin += bet;
+            winCount++;
+        }
+        else
+        {
+            printf("베팅 실패! %d 코인을 잃었습니다.\n", bet);
+            coin -= bet;
+            loseCount++;
+        }
+    }
+    else
+    {
+        printf("결과: 타이(무승부)!\n");
+        if (choice == 3)
+        {
+            printf("타이 적중! 8배인 %d 코인을 얻었습니다!\n", bet * 8);
+            coin += bet * 8;
+            winCount++;
+        }
+        else
+        {
+            printf("무승부이므로 베팅한 코인을 돌려받습니다.\n");
+            drawCount++;
+        }
+    }
+
+    printf("현재 보유 코인: %d\n", coin);
+    return coin;
+}
 //주사위
 int diceGame(int coin){
     int playerDice1, playerDice2, playerSum;
@@ -173,49 +268,7 @@ int diceGame(int coin){
 //룰렛
 int roulette(int coin){}
 //슬롯머신
-int slotMachine(int coin){
-    int s1, s2, s3;
-    int bet;
-
-    printf("\n===== 슬롯머신 (1~5) =====\n");
-    printf("3개 일치: 3배 지급 | 2개 일치: 무승부(코인 유지)\n");
-    printf("현재 보유 코인: %d\n", coin);
-    printf("베팅할 코인을 입력하세요: ");
-    scanf("%d", &bet);
-
-    if (bet <= 0 || bet > coin)
-    {
-        printf("베팅 금액이 올바르지 않습니다.\n");
-        return coin;
-    }
-
-    s1 = rand() % 5 + 1;
-    s2 = rand() % 5 + 1;
-    s3 = rand() % 5 + 1;
-
-    printf("\n결과: [ %d ]  [ %d ]  [ %d ]\n", s1, s2, s3);
-
-    if (s1 == s2 && s2 == s3)
-    {
-        printf("잭팟! 3개가 모두 일치해 %d 코인을 얻었습니다!\n", bet * 3);
-        coin += bet * 3;
-        winCount++;
-    }
-    else if (s1 == s2 || s2 == s3 || s1 == s3)
-    {
-        printf("2개가 일치했습니다! 무승부로 코인이 유지됩니다.\n");
-        drawCount++;
-    }
-    else
-    {
-        printf("일치하는 숫자가 없습니다. 패배했습니다!\n");
-        coin -= bet;
-        loseCount++;
-    }
-
-    printf("현재 보유 코인: %d\n", coin);
-    return coin;
-}
+int slotmachine(int coin){}
 //하이로우
 int highLow(int coin){
     // 변수 선언
