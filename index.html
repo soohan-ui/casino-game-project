@@ -6,12 +6,37 @@ int winCount = 0;
 int loseCount = 0;
 int drawCount = 0;
 
-int drawCard(void)
+int BlackjackCard(void)
 {
-    //2부터 11까지 무작위 숫자
-    return rand() % 10 + 2;
+    int card = rand() % 13 + 1;
+
+    if (card == 1)
+        return 11;  // A를 일단 11점으로 계산
+    else if (card >= 10)
+        return 10;  // 10, J, Q, K
+    else
+        return card;
 }
-//블랙잭
+
+int baccaratCard(void)
+{
+    int card;
+
+    card = rand() % 13 + 1;
+
+    if (card >= 10)
+    {
+        return 0;
+    }
+
+    return card;
+}
+
+int highLowCard(void)
+{
+    return rand() % 13 + 1;
+}
+
 int blackjack(int coin){
     //변수 선언
     int player;
@@ -32,8 +57,8 @@ int blackjack(int coin){
     }
 
     //카드 두 장 뽑기
-    player = drawCard() + drawCard();
-    dealer = drawCard() + drawCard();
+    player = BlackjackCard() + BlackjackCard();
+    dealer = BlackjackCard() + BlackjackCard();
 
     //게임 시작
     printf("게임 시작! 당신은 두 장의 카드를 받았습니다.\n");
@@ -58,7 +83,7 @@ int blackjack(int coin){
         }
 
         //카드 추가
-        card = drawCard();
+        card = BlackjackCard();
         player += card;
 
         printf("당신은 %d을(를) 받았습니다.\n", card);
@@ -82,7 +107,7 @@ int blackjack(int coin){
     //딜러 턴
     while (dealer < 17)
     {
-        card = drawCard();
+        card = BlackjackCard();
         dealer += card;
 
         printf("딜러는 %d을(를) 받았습니다.\n", card);
@@ -119,9 +144,9 @@ int blackjack(int coin){
 
     return coin;
 }
-//바카라
-int baccarat(int coin)
-{
+
+int baccarat(int coin){
+    //변수 선언
     int playerCard1, playerCard2, playerScore;
     int bankerCard1, bankerCard2, bankerScore;
     int bet;
@@ -152,12 +177,13 @@ int baccarat(int coin)
     }
 
     // 카드 2장씩 뽑기 (합의 일의 자리만 점수로 사용)
-    playerCard1 = drawCard();
-    playerCard2 = drawCard();
+    // 카드 2장씩 뽑기
+    playerCard1 = baccaratCard();
+    playerCard2 = baccaratCard();
     playerScore = (playerCard1 + playerCard2) % 10;
 
-    bankerCard1 = drawCard();
-    bankerCard2 = drawCard();
+    bankerCard1 = baccaratCard();
+    bankerCard2 = baccaratCard();
     bankerScore = (bankerCard1 + bankerCard2) % 10;
 
     printf("\n[카드 오픈]\n");
@@ -216,7 +242,7 @@ int baccarat(int coin)
     printf("현재 보유 코인: %d\n", coin);
     return coin;
 }
-//주사위
+
 int diceGame(int coin){
     int playerDice1, playerDice2, playerSum;
     int dealerDice1, dealerDice2, dealerSum;
@@ -265,12 +291,8 @@ int diceGame(int coin){
     printf("현재 보유 코인: %d\n", coin);
     return coin;
 }
-//룰렛
-int roulette(int coin){}
-//슬롯머신
-int slotMachine(int coin){}
-//하이로우
-int highLow(int coin){
+
+int highLow(int coin){ 
     // 변수 선언
     int card1;
     int card2;
@@ -282,7 +304,6 @@ int highLow(int coin){
     printf("현재 보유 코인: %d\n", coin);
     printf("베팅할 코인을 입력하세요: ");
     scanf("%d", &bet);
-
     if (bet <= 0 || bet > coin)
     {
         printf("베팅 금액이 올바르지 않습니다.\n");
@@ -290,7 +311,7 @@ int highLow(int coin){
     }
 
     // 첫 번째 카드 뽑기
-    card1 = drawCard();
+    card1 = highLowCard();
 
     printf("\n현재 카드: %d\n", card1);
 
@@ -308,7 +329,7 @@ int highLow(int coin){
     }
 
     // 두 번째 카드 뽑기
-    card2 = drawCard();
+    card2 = highLowCard();
 
     printf("\n현재 카드: %d\n", card1);
     printf("다음 카드: %d\n", card2);
@@ -337,7 +358,7 @@ int highLow(int coin){
 
     return coin;
 }
-//게임전적
+
 void showStats(int coin)
 {
     int total;
@@ -375,10 +396,8 @@ while(1){
     printf("1. 블랙잭\n");
     printf("2. 바카라\n");
     printf("3. 주사위\n");
-    printf("4. 돌림판\n");
-    printf("5. 슬롯머신\n");
-    printf("6. 하이로우\n");
-    printf("7. 게임 전적 확인\n");
+    printf("4. 하이로우\n");
+    printf("5. 게임 전적 확인\n");
     printf("0. 프로그램 종료\n");
     printf("==============================\n");
 
@@ -401,18 +420,10 @@ switch(choice){
    break;
 
    case 4:
-   coin = roulette(coin);
-   break;
-
-   case 5:
-   coin = slotMachine(coin);
-   break;
-
-   case 6:
    coin = highLow(coin);
    break;
 
-   case 7:
+   case 5:
    showStats(coin);
    break;
 
@@ -431,3 +442,4 @@ switch(choice){
 
 
 }
+
